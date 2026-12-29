@@ -23,6 +23,24 @@
     --wrap: 1240px;
 }
 
+/* Fonts are served from this site (fonts/), so the first view never waits on another server */
+@font-face {
+    font-family: 'Libre Franklin';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/libre-franklin-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Source Serif 4';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/source-serif-4-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @view-transition { navigation: auto; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,7 +70,6 @@ body::before {
     inset: 0;
     z-index: -1;
     background: url("images/contours-background.svg") no-repeat center 40% / max(110vw, 1100px) auto;
-    filter: invert(1) sepia(.5) saturate(.6);
     opacity: .05;
     pointer-events: none;
 }
@@ -371,9 +388,8 @@ h1, h2, h3 {
     width: 100%; height: 100%;
     object-fit: cover;
     object-position: center 30%;
-    transition: transform 1.2s var(--ease), opacity .6s var(--ease);
+    transition: opacity .6s var(--ease);
 }
-.work-card:hover .work-card-media img { transform: scale(1.06); }
 .work-card-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
 .work-card-count { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .work-card h3 { margin: 8px 0 10px; font-size: 1.45rem; }
@@ -417,15 +433,14 @@ h1, h2, h3 {
     border-radius: var(--radius);
     background: var(--bg-raised);
     overflow: hidden;
-    cursor: zoom-in;
+    cursor: pointer;
     transition: border-color .3s, box-shadow .45s var(--ease);
 }
 .map-open img {
     width: 100%;
-    transition: transform 1s var(--ease), opacity .6s var(--ease);
+    transition: opacity .6s var(--ease);
 }
 .map-open:hover { border-color: var(--line-strong); box-shadow: 0 24px 50px -26px rgba(0, 0, 0, .9); }
-.map-open:hover img { transform: scale(1.025); }
 .map-open-hint {
     position: absolute;
     right: 14px; bottom: 14px;
@@ -474,9 +489,8 @@ h1, h2, h3 {
 }
 .next-collection a:hover { color: var(--accent); }
 
-/* images fade in once loaded (only when scripting is on) */
-.js .map-open img:not(.is-loaded),
-.js .work-card-media img:not(.is-loaded) { opacity: 0; }
+/* images below the first screen fade in once loaded (site.js marks them) */
+.js img.is-fading { opacity: 0; }
 
 /* =========================================================
    Lightbox
@@ -610,16 +624,17 @@ h1, h2, h3 {
    Scroll reveal
    ========================================================= */
 
+/* Everything shows at once; site.js hides only what starts below the
+   first screen (.is-pending) and lets it rise in as it scrolls into view. */
 .js .reveal {
-    opacity: 0;
-    transform: translateY(24px);
     transition: opacity .8s var(--ease), transform .8s var(--ease);
 }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+.js .reveal.is-pending { opacity: 0; transform: translateY(24px); }
 .js .work-card.reveal {
     transition: opacity .8s var(--ease), transform .6s var(--ease), border-color .3s, box-shadow .45s var(--ease);
 }
-.js .work-card.reveal.is-visible:hover { transform: translateY(-6px); }
+.reveal-setup .reveal,
+.reveal-setup img { transition: none !important; }
 
 /* =========================================================
    Responsive
@@ -678,5 +693,5 @@ h1, h2, h3 {
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
     }
-    .js .reveal { opacity: 1; transform: none; }
+    .js .reveal.is-pending { opacity: 1; transform: none; }
 }

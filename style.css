@@ -23,7 +23,7 @@ body {
 
     /* Contour SVG overlay + terrain shading */
     background-image:
-        url("images/San Tan Regional Park.svg"),
+        url("images/contours-background.svg"),
         radial-gradient(circle at top, rgba(255,255,255,0.6), transparent 60%),
         radial-gradient(circle at bottom, rgba(0,0,0,0.12), transparent 70%);
 

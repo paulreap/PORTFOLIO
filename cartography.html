@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <title>Cartography Maps | Paul Reap</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css" />
     <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 
@@ -52,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <div class="image-gallery">
         <div class="image-container">
             <div class="map-zoom">
-                <img src="images/SanTanRegionalParkProfiles.png" alt="Map of San Tan Regional Park trails and elevation profiles">
+                <img src="images/web/santanregionalparkprofiles-800.webp" srcset="images/web/santanregionalparkprofiles-800.webp 800w, images/web/santanregionalparkprofiles-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 500px" width="800" height="880" decoding="async" data-zoom-src="images/web/santanregionalparkprofiles-2400.webp" alt="Map of San Tan Regional Park trails and elevation profiles">
             </div>
             <div class="image-info">
                 Map of San Tan Regional Park trails and elevation profiles.
@@ -61,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="image-container">
             <div class="map-zoom">
-                <img src="images/WashingtonWatersheddraft1.png" alt="Hydrologic watershed map of the Pacific Northwest">
+                <img src="images/web/washingtonwatersheddraft1-800.webp" srcset="images/web/washingtonwatersheddraft1-800.webp 800w, images/web/washingtonwatersheddraft1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 500px" width="800" height="1236" decoding="async" loading="lazy" data-zoom-src="images/web/washingtonwatersheddraft1-2400.webp" alt="Hydrologic watershed map of the Pacific Northwest">
             </div>
             <div class="image-info">
                 Hydrologic map of the most prominent watershed in the Pacific Northwest; rivers symbolized by stream order.
@@ -70,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="image-container">
             <div class="map-zoom">
-                <img src="images/Yellowstone Topo Map-compressed.png" alt="Shaded relief map of Yellowstone National Park">
+                <img src="images/web/yellowstone-topo-map-compressed-800.webp" srcset="images/web/yellowstone-topo-map-compressed-800.webp 800w, images/web/yellowstone-topo-map-compressed-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 500px" width="800" height="884" decoding="async" loading="lazy" data-zoom-src="images/web/yellowstone-topo-map-compressed-2400.webp" alt="Shaded relief map of Yellowstone National Park">
             </div>
             <div class="image-info">
                 Shaded relief map of Yellowstone National Park.
@@ -79,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="image-container">
             <div class="map-zoom">
-                <img src="images/MogollonRim SR_compressed.png" alt="Shaded relief map of Mogollon Rim, Arizona">
+                <img src="images/web/mogollonrim-sr-compressed-800.webp" srcset="images/web/mogollonrim-sr-compressed-800.webp 800w, images/web/mogollonrim-sr-compressed-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 500px" width="800" height="571" decoding="async" loading="lazy" data-zoom-src="images/web/mogollonrim-sr-compressed-2400.webp" alt="Shaded relief map of Mogollon Rim, Arizona">
             </div>
             <div class="image-info">
                 Shaded relief map of the Mogollon Rim near Payson, Arizona.
@@ -88,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="image-container">
             <div class="map-zoom">
-                <img src="images/HydrologicalMapofNA2A.png" alt="Hydrological map of north america">
+                <img src="images/web/hydrologicalmapofna2a-800.webp" srcset="images/web/hydrologicalmapofna2a-800.webp 800w, images/web/hydrologicalmapofna2a-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 500px" width="800" height="1035" decoding="async" loading="lazy" data-zoom-src="images/web/hydrologicalmapofna2a-2400.webp" alt="Hydrological map of north america">
             </div>
             <div class="image-info">
                 Hydrologic systems of North America derived from HydroShed data.
@@ -97,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="image-container">
             <div class="map-zoom">
-                <img src="images/LakePowell_Compressed.png" alt="Lake Powell SR">
+                <img src="images/web/lakepowell-compressed-800.webp" srcset="images/web/lakepowell-compressed-800.webp 800w, images/web/lakepowell-compressed-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 500px" width="800" height="507" decoding="async" loading="lazy" data-zoom-src="images/web/lakepowell-compressed-2400.webp" alt="Lake Powell SR">
             </div>
             <div class="image-info">
                 Shaded relief map of Lake Powell, AZ; four topo 1:250k maps combined utilizing Photoshop, ArcGIS Pro, and Blender
@@ -123,6 +124,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     zoomContainers.forEach(container => {
         const img = container.querySelector('img');
+
+        container.addEventListener('mouseenter', () => {
+            const zoomSrc = img.dataset.zoomSrc;
+            if (!zoomSrc) return;
+            delete img.dataset.zoomSrc;
+            const hiRes = new Image();
+            hiRes.onload = () => {
+                img.removeAttribute('srcset');
+                img.removeAttribute('sizes');
+                img.src = zoomSrc;
+            };
+            hiRes.src = zoomSrc;
+        });
 
         container.addEventListener('mousemove', e => {
             const rect = container.getBoundingClientRect();

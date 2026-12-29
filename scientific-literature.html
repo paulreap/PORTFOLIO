@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <title>Scientific Literature | Paul Reap Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css" />
     <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 
@@ -52,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <div class="image-gallery">
         <div class="image-container">
             <div class="map-zoom">
-                <img src="images/MapforPaulRobFinal_FinalChanges.png" alt="Map of San Tan Regional Park trails and elevation profiles">
+                <img src="images/web/mapforpaulrobfinal-finalchanges-800.webp" srcset="images/web/mapforpaulrobfinal-finalchanges-800.webp 800w, images/web/mapforpaulrobfinal-finalchanges-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 500px" width="800" height="680" decoding="async" data-zoom-src="images/web/mapforpaulrobfinal-finalchanges-2400.webp" alt="Map of San Tan Regional Park trails and elevation profiles">
             </div>
             <div class="image-info">
                 Map of geographic zones in Arizona; dropshadowed area represents the Gila River Basin.
@@ -61,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="image-container">
             <div class="map-zoom">
-                <img src="images/CAPMAP.png" alt="CAP MAP">
+                <img src="images/web/capmap-800.webp" srcset="images/web/capmap-800.webp 800w, images/web/capmap-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 500px" width="800" height="749" decoding="async" loading="lazy" data-zoom-src="images/web/capmap-2400.webp" alt="CAP MAP">
             </div>
             <div class="image-info">
                 Map of Central Arizona Project Canal System and pump stations.
@@ -70,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="image-container">
             <div class="map-zoom">
-                <img src="images/GRBNFCP Site Map.png" alt="GRBNFCP Site Map">
+                <img src="images/web/grbnfcp-site-map-800.webp" srcset="images/web/grbnfcp-site-map-800.webp 800w, images/web/grbnfcp-site-map-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 500px" width="800" height="727" decoding="async" loading="lazy" data-zoom-src="images/web/grbnfcp-site-map-2400.webp" alt="GRBNFCP Site Map">
             </div>
             <div class="image-info">
                 Overview map of sites sampled for the Gila River Basin Native Fish Conservation Project, Arizona, 2024.
@@ -97,6 +98,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     zoomContainers.forEach(container => {
         const img = container.querySelector('img');
+
+        container.addEventListener('mouseenter', () => {
+            const zoomSrc = img.dataset.zoomSrc;
+            if (!zoomSrc) return;
+            delete img.dataset.zoomSrc;
+            const hiRes = new Image();
+            hiRes.onload = () => {
+                img.removeAttribute('srcset');
+                img.removeAttribute('sizes');
+                img.src = zoomSrc;
+            };
+            hiRes.src = zoomSrc;
+        });
 
         container.addEventListener('mousemove', e => {
             const rect = container.getBoundingClientRect();

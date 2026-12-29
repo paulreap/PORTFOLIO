@@ -1,4 +1,4 @@
-/* Paul Reap portfolio: navigation, reveal-on-scroll, image fade-in and the map viewer. */
+/* Paul Reap portfolio: navigation, reveal-on-scroll below the first screen, image fade-in and the map viewer. */
 (function () {
     'use strict';
     var doc = document.documentElement;
@@ -34,31 +34,44 @@
             });
         }
 
-        /* Images fade in when they finish loading */
-        document.querySelectorAll('.map-open img, .work-card-media img').forEach(function (img) {
-            var done = function () { img.classList.add('is-loaded'); };
-            if (img.complete && img.naturalWidth) done();
-            else {
+        /* Only what starts below the first screen waits to fade or rise in;
+           everything in the first view shows as soon as it is ready. */
+        var belowFirstScreen = function (el) {
+            return el.getBoundingClientRect().top >= window.innerHeight;
+        };
+        doc.classList.add('reveal-setup');
+
+        /* Images below the first screen fade in when they finish loading */
+        if (!reduceMotion) {
+            document.querySelectorAll('.map-open img, .work-card-media img').forEach(function (img) {
+                if ((img.complete && img.naturalWidth) || !belowFirstScreen(img)) return;
+                var done = function () { img.classList.remove('is-fading'); };
+                img.classList.add('is-fading');
                 img.addEventListener('load', done, { once: true });
                 img.addEventListener('error', done, { once: true });
-            }
-        });
+            });
+        }
 
-        /* Reveal on scroll */
-        var revealEls = document.querySelectorAll('.reveal');
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-            revealEls.forEach(function (el) { el.classList.add('is-visible'); });
-        } else {
+        /* Sections below the first screen rise in as they scroll into view */
+        if (!reduceMotion && 'IntersectionObserver' in window) {
             var io = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
+                        entry.target.classList.remove('is-pending');
                         io.unobserve(entry.target);
                     }
                 });
             }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-            revealEls.forEach(function (el) { io.observe(el); });
+            document.querySelectorAll('.reveal').forEach(function (el) {
+                if (!belowFirstScreen(el)) return;
+                el.classList.add('is-pending');
+                io.observe(el);
+            });
         }
+
+        /* hide the pending items without animating them out, then turn transitions back on */
+        void doc.offsetHeight;
+        requestAnimationFrame(function () { doc.classList.remove('reveal-setup'); });
 
         /* Map viewer */
         var dialog = document.querySelector('.lightbox');

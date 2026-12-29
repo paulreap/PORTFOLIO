@@ -1,148 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <title>Cartography Maps | Paul Reap</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cartography | Paul Reap</title>
+    <meta name="description" content="Shaded relief and hydrology maps built in ArcGIS Pro, Photoshop and Blender.">
+    <meta name="theme-color" content="#0c0f11">
+    <meta name="color-scheme" content="dark">
+    <script>document.documentElement.classList.add('js')</script>
 
+    <link rel="icon" type="image/png" sizes="32x32" href="Favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="Favicon/favicon-16x16.png">
+    <link rel="shortcut icon" href="Favicon/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="Favicon/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
 </head>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    // Mobile dropdown toggle
-    const dropdowns = document.querySelectorAll('.navbar .dropdown > a');
-
-    dropdowns.forEach(drop => {
-        drop.addEventListener('click', e => {
-            if (window.innerWidth <= 768) {
-                e.preventDefault();
-                const parent = drop.parentElement;
-                parent.classList.toggle('open');
-            }
-        });
-    });
-});
-</script>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Paul Reap</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+            <span class="visually-hidden">Menu</span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="scientific-literature.html">Scientific Literature</a></li>
+                <li><a href="spatial-analysis.html">Spatial Analysis</a></li>
+                <li><a href="cartography.html" aria-current="page">Cartography</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <div class="top-bar">
-    <div class="title">Paul Reap</div>
-    <nav>
-        <ul class="navbar">
-            <li><a href="index.html">Home</a></li>
-            <li class="dropdown">
-                <!-- Add href="#" so mobile toggle works without navigating -->
-                <a href="#">Portfolio ▾</a>
-                <ul class="dropdown-menu">
-                    <li><a href="scientific-literature.html">Scientific Literature</a></li>
-                    <li><a href="spatial-analysis.html">Spatial Analysis</a></li>
-                    <li><a href="cartography.html">Shaded Relief</a></li>
-                </ul>
-            </li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-</div>
+    <main id="main">
+        <section class="page-head">
+            <p class="kicker hero-in"><a href="index.html#work">Portfolio</a> / Cartography</p>
+            <h1 class="hero-in">Shaded Relief</h1>
+            <p class="page-lede hero-in">Shaded relief and hydrology maps built in ArcGIS Pro, Photoshop and Blender.</p>
+        </section>
 
+        <section class="gallery" aria-label="Shaded Relief maps">
+            <figure class="map-card reveal">
+                <button class="map-open" type="button" data-full="images/web/santanregionalparkprofiles-2400.webp" aria-label="Open full screen: Map of San Tan Regional Park trails and elevation profiles.">
+                    <img src="images/web/santanregionalparkprofiles-800.webp" srcset="images/web/santanregionalparkprofiles-800.webp 800w, images/web/santanregionalparkprofiles-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 600px" width="800" height="880" decoding="async" fetchpriority="high" alt="Map of San Tan Regional Park trails and elevation profiles.">
+                    <span class="map-open-hint" aria-hidden="true">Expand</span>
+                </button>
+                <figcaption>Map of San Tan Regional Park trails and elevation profiles.</figcaption>
+            </figure>
+            <figure class="map-card reveal">
+                <button class="map-open" type="button" data-full="images/web/washingtonwatersheddraft1-2400.webp" aria-label="Open full screen: Hydrologic map of the most prominent watershed in the Pacific Northwest; rivers symbolized by stream order.">
+                    <img src="images/web/washingtonwatersheddraft1-800.webp" srcset="images/web/washingtonwatersheddraft1-800.webp 800w, images/web/washingtonwatersheddraft1-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 600px" width="800" height="1236" decoding="async" alt="Hydrologic map of the most prominent watershed in the Pacific Northwest; rivers symbolized by stream order.">
+                    <span class="map-open-hint" aria-hidden="true">Expand</span>
+                </button>
+                <figcaption>Hydrologic map of the most prominent watershed in the Pacific Northwest; rivers symbolized by stream order.</figcaption>
+            </figure>
+            <figure class="map-card reveal">
+                <button class="map-open" type="button" data-full="images/web/yellowstone-topo-map-compressed-2400.webp" aria-label="Open full screen: Shaded relief map of Yellowstone National Park.">
+                    <img src="images/web/yellowstone-topo-map-compressed-800.webp" srcset="images/web/yellowstone-topo-map-compressed-800.webp 800w, images/web/yellowstone-topo-map-compressed-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 600px" width="800" height="884" decoding="async" loading="lazy" alt="Shaded relief map of Yellowstone National Park.">
+                    <span class="map-open-hint" aria-hidden="true">Expand</span>
+                </button>
+                <figcaption>Shaded relief map of Yellowstone National Park.</figcaption>
+            </figure>
+            <figure class="map-card reveal">
+                <button class="map-open" type="button" data-full="images/web/mogollonrim-sr-compressed-2400.webp" aria-label="Open full screen: Shaded relief map of the Mogollon Rim near Payson, Arizona.">
+                    <img src="images/web/mogollonrim-sr-compressed-800.webp" srcset="images/web/mogollonrim-sr-compressed-800.webp 800w, images/web/mogollonrim-sr-compressed-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 600px" width="800" height="571" decoding="async" loading="lazy" alt="Shaded relief map of the Mogollon Rim near Payson, Arizona.">
+                    <span class="map-open-hint" aria-hidden="true">Expand</span>
+                </button>
+                <figcaption>Shaded relief map of the Mogollon Rim near Payson, Arizona.</figcaption>
+            </figure>
+            <figure class="map-card reveal">
+                <button class="map-open" type="button" data-full="images/web/hydrologicalmapofna2a-2400.webp" aria-label="Open full screen: Hydrologic systems of North America derived from HydroShed data.">
+                    <img src="images/web/hydrologicalmapofna2a-800.webp" srcset="images/web/hydrologicalmapofna2a-800.webp 800w, images/web/hydrologicalmapofna2a-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 600px" width="800" height="1035" decoding="async" loading="lazy" alt="Hydrologic systems of North America derived from HydroShed data.">
+                    <span class="map-open-hint" aria-hidden="true">Expand</span>
+                </button>
+                <figcaption>Hydrologic systems of North America derived from HydroShed data.</figcaption>
+            </figure>
+            <figure class="map-card reveal">
+                <button class="map-open" type="button" data-full="images/web/lakepowell-compressed-2400.webp" aria-label="Open full screen: Shaded relief map of Lake Powell, AZ; four topo 1:250k maps combined utilizing Photoshop, ArcGIS Pro, and Blender">
+                    <img src="images/web/lakepowell-compressed-800.webp" srcset="images/web/lakepowell-compressed-800.webp 800w, images/web/lakepowell-compressed-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 600px" width="800" height="507" decoding="async" loading="lazy" alt="Shaded relief map of Lake Powell, AZ; four topo 1:250k maps combined utilizing Photoshop, ArcGIS Pro, and Blender">
+                    <span class="map-open-hint" aria-hidden="true">Expand</span>
+                </button>
+                <figcaption>Shaded relief map of Lake Powell, AZ; four topo 1:250k maps combined utilizing Photoshop, ArcGIS Pro, and Blender</figcaption>
+            </figure>
+        </section>
 
-<section id="portfolio-items">
-    <h2 class="portfolio-title">Shaded Relief</h2>
+        <nav class="next-collection reveal" aria-label="Next collection">
+            <a href="scientific-literature.html"><span>Next collection</span>Scientific Literature &rarr;</a>
+        </nav>
+    </main>
 
-    <div class="image-gallery">
-        <div class="image-container">
-            <div class="map-zoom">
-                <img src="images/SanTanRegionalParkProfiles.png" alt="Map of San Tan Regional Park trails and elevation profiles">
-            </div>
-            <div class="image-info">
-                Map of San Tan Regional Park trails and elevation profiles.
+    <dialog class="lightbox" aria-label="Map viewer">
+        <div class="lightbox-bar">
+            <p class="lightbox-caption"></p>
+            <div class="lightbox-controls">
+                <button type="button" class="lb-prev" aria-label="Previous map">&larr;</button>
+                <button type="button" class="lb-next" aria-label="Next map">&rarr;</button>
+                <button type="button" class="lb-close" aria-label="Close">&times;</button>
             </div>
         </div>
-
-        <div class="image-container">
-            <div class="map-zoom">
-                <img src="images/WashingtonWatersheddraft1.png" alt="Hydrologic watershed map of the Pacific Northwest">
-            </div>
-            <div class="image-info">
-                Hydrologic map of the most prominent watershed in the Pacific Northwest; rivers symbolized by stream order.
-            </div>
+        <div class="lightbox-stage">
+            <img class="lightbox-image" alt="">
         </div>
+        <p class="lightbox-help">Click the map to zoom in. Esc closes.</p>
+    </dialog>
 
-        <div class="image-container">
-            <div class="map-zoom">
-                <img src="images/Yellowstone Topo Map-compressed.png" alt="Shaded relief map of Yellowstone National Park">
+    <footer class="site-footer" id="contact">
+        <div class="footer-inner">
+            <div class="footer-lead reveal">
+                <p class="kicker">Contact</p>
+                <h2>Let&rsquo;s make a map.</h2>
             </div>
-            <div class="image-info">
-                Shaded relief map of Yellowstone National Park.
-            </div>
+            <ul class="contact-list reveal">
+                <li><span>Email</span><a href="mailto:paul.c.reap@gmail.com">paul.c.reap@gmail.com</a></li>
+                <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/paul-reap-37a594166" target="_blank" rel="noopener">linkedin.com/in/paul-reap-37a594166</a></li>
+                <li><span>Resume</span><a href="files/REAPER RESUME.pdf" target="_blank" rel="noopener">View or download (PDF)</a></li>
+            </ul>
         </div>
-
-        <div class="image-container">
-            <div class="map-zoom">
-                <img src="images/MogollonRim SR_compressed.png" alt="Shaded relief map of Mogollon Rim, Arizona">
-            </div>
-            <div class="image-info">
-                Shaded relief map of the Mogollon Rim near Payson, Arizona.
-            </div>
-        </div>
-
-        <div class="image-container">
-            <div class="map-zoom">
-                <img src="images/HydrologicalMapofNA2A.png" alt="Hydrological map of north america">
-            </div>
-            <div class="image-info">
-                Hydrologic systems of North America derived from HydroShed data.
-            </div>
-        </div>
-
-        <div class="image-container">
-            <div class="map-zoom">
-                <img src="images/LakePowell_Compressed.png" alt="Lake Powell SR">
-            </div>
-            <div class="image-info">
-                Shaded relief map of Lake Powell, AZ; four topo 1:250k maps combined utilizing Photoshop, ArcGIS Pro, and Blender
-            </div>
-        </div>
-    </div>
-</section>
-
-    <footer id="site-footer">
-    <section id="contact">
-    <h2>Contact Me</h2>
-    <div class="contact-links">
-        <p>Email: <a href="mailto:paul.c.reap@gmail.com">paul.c.reap@gmail.com</a></p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/paul-reap-37a594166" target="_blank">linkedin.com/in/paul-reap-37a594166</a></p>
-    </div>
-</section>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const zoomContainers = document.querySelectorAll('.map-zoom');
-    const scale = 2.5; // adjust zoom level for maps
-
-    zoomContainers.forEach(container => {
-        const img = container.querySelector('img');
-
-        container.addEventListener('mousemove', e => {
-            const rect = container.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            const xPercent = x / rect.width * 100;
-            const yPercent = y / rect.height * 100;
-
-            img.style.transformOrigin = `${xPercent}% ${yPercent}%`;
-            img.style.transform = `scale(${scale})`;
-        });
-
-        container.addEventListener('mouseleave', () => {
-            img.style.transform = 'scale(1)';
-            img.style.transformOrigin = 'center center';
-        });
-    });
-});
-</script>
-
+        <p class="footer-note">&copy; Paul Reap</p>
+    </footer>
 </body>
 </html>

@@ -1,115 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-        <title>Paul Reap | GIS Professional</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Paul Reap | GIS Professional</title>
+    <meta name="description" content="Paul Reap, GIS professional: spatial analysis, shaded relief cartography and maps for scientific research.">
+    <meta name="theme-color" content="#0c0f11">
+    <meta name="color-scheme" content="dark">
+    <script>document.documentElement.classList.add('js')</script>
 
-        <!-- Favicon -->
-         <!-- Favicon links -->
-        <link rel="icon" type="image/png" sizes="16x16" href="Favicon/favicon-16x16.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="Favicon/favicon-32x32.png">
-
-        <!-- Classic fallback for older browsers -->
-        <link rel="shortcut icon" href="Favicon/favicon.ico" type="image/x-icon">
-
-        <!-- Android / high-res devices -->
-        <link rel="icon" type="image/png" sizes="192x192" href="Favicon/android-chrome-192x192.png">
-        <link rel="icon" type="image/png" sizes="512x512" href="Favicon/android-chrome-512x512.png">
-
-        <!-- Apple devices -->
-        <link rel="apple-touch-icon" sizes="180x180" href="Favicon/apple-touch-icon.png">
-
-
-            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet" />
-                <link rel="stylesheet" href="style.css" />
-                    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-                    >
+    <link rel="icon" type="image/png" sizes="32x32" href="Favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="Favicon/favicon-16x16.png">
+    <link rel="shortcut icon" href="Favicon/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="Favicon/apple-touch-icon.png">
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+          imagesrcset="images/web/hero-lake-powell-1200.webp 1200w, images/web/hero-lake-powell-1920.webp 1920w"
+          imagesizes="100vw">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
 </head>
-    <script>
-document.addEventListener("DOMContentLoaded", () => {
-    // Mobile dropdown toggle
-    const dropdowns = document.querySelectorAll('.navbar .dropdown > a');
-
-    dropdowns.forEach(drop => {
-        drop.addEventListener('click', e => {
-            if (window.innerWidth <= 768) {
-                e.preventDefault();
-                const parent = drop.parentElement;
-                parent.classList.toggle('open');
-            }
-        });
-    });
-});
-</script>
 <body>
-
-    <div class="top-bar">
-        <div class="title">Paul Reap</div>
-        <nav>
-            <ul class="navbar">
-                <li><a href="index.html">Home</a></li>
-                <li class="dropdown">
-                    <a href="scientific-literature.html">Portfolio ▾</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="scientific-literature.html">Scientific Literature</a></li>
-                        <li><a href="spatial-analysis.html">Spatial Analysis</a></li>
-                        <li><a href="cartography.html">Cartography</a></li>
-                    </ul>
-                </li>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Paul Reap</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+            <span class="visually-hidden">Menu</span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="scientific-literature.html">Scientific Literature</a></li>
+                <li><a href="spatial-analysis.html">Spatial Analysis</a></li>
+                <li><a href="cartography.html">Cartography</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
-    </div>
+    </header>
 
-    <!-- Home Section -->
-    <section id="home">
-    <h1>Paul Reap</h1>
-    <h2>GIS Professional · Spatial Analysis · Cartography</h2>
-      <div class="scale-divider"></div>
-    <p>
-        I specialize in spatial analysis, geospatial data visualization, and
-        research-driven cartography. My work focuses on translating complex
-        spatial data into clear, decision-ready maps for scientific and applied
-        contexts.
-    </p>
-</section>
+    <main id="main">
+        <section class="hero">
+            <img class="hero-image" src="images/web/hero-lake-powell-1200.webp"
+                 srcset="images/web/hero-lake-powell-1200.webp 1200w, images/web/hero-lake-powell-1920.webp 1920w"
+                 sizes="100vw" width="1200" height="730" fetchpriority="high" decoding="async"
+                 alt="Shaded relief map of Lake Powell by Paul Reap">
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="hero-content">
+                <p class="kicker hero-in">GIS Professional</p>
+                <h1 class="hero-in">Paul Reap</h1>
+                <p class="hero-tagline hero-in">Spatial analysis &middot; Cartography &middot; Scientific mapping</p>
+                <p class="hero-lede hero-in">
+                    I specialize in spatial analysis, geospatial data visualization, and
+                    research-driven cartography. My work focuses on translating complex
+                    spatial data into clear, decision-ready maps for scientific and applied
+                    contexts.
+                </p>
+                <div class="hero-actions hero-in">
+                    <a class="button button-primary" href="#work">View the work</a>
+                    <a class="button button-ghost" href="files/REAPER RESUME.pdf" target="_blank" rel="noopener">Resume</a>
+                </div>
+            </div>
+            <a class="hero-scroll" href="#work" aria-label="Scroll to the work"><span aria-hidden="true"></span></a>
+        </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio">
-        <h2>Portfolio</h2>
-        <p>Select a category to explore my map collections:</p>
+        <section class="work" id="work">
+            <div class="section-head reveal">
+                <p class="kicker">Portfolio</p>
+                <h2>Selected work</h2>
+            </div>
+            <div class="work-grid">
+            <a class="work-card reveal" href="scientific-literature.html">
+                <div class="work-card-media">
+                    <img src="images/web/mapforpaulrobfinal-finalchanges-800.webp" srcset="images/web/mapforpaulrobfinal-finalchanges-800.webp 800w, images/web/mapforpaulrobfinal-finalchanges-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 33vw" width="800" height="680" decoding="async" loading="lazy" alt="">
+                </div>
+                <div class="work-card-body">
+                    <p class="work-card-count">3 maps</p>
+                    <h3>Scientific Literature</h3>
+                    <p>Figures and reference maps prepared for scientific reports on Arizona rivers and native fish.</p>
+                    <span class="work-card-link" aria-hidden="true">View collection &rarr;</span>
+                </div>
+            </a>
+            <a class="work-card reveal" href="spatial-analysis.html">
+                <div class="work-card-media">
+                    <img src="images/web/npreferencemapdraft-2-800.webp" srcset="images/web/npreferencemapdraft-2-800.webp 800w, images/web/npreferencemapdraft-2-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 33vw" width="800" height="1035" decoding="async" loading="lazy" alt="">
+                </div>
+                <div class="work-card-body">
+                    <p class="work-card-count">4 maps</p>
+                    <h3>Spatial Analysis</h3>
+                    <p>Home-range modelling, water-quality interpolation and drought indexing.</p>
+                    <span class="work-card-link" aria-hidden="true">View collection &rarr;</span>
+                </div>
+            </a>
+            <a class="work-card reveal" href="cartography.html">
+                <div class="work-card-media">
+                    <img src="images/web/washingtonwatersheddraft1-800.webp" srcset="images/web/washingtonwatersheddraft1-800.webp 800w, images/web/washingtonwatersheddraft1-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 33vw" width="800" height="1236" decoding="async" loading="lazy" alt="">
+                </div>
+                <div class="work-card-body">
+                    <p class="work-card-count">6 maps</p>
+                    <h3>Cartography</h3>
+                    <p>Shaded relief and hydrology maps built in ArcGIS Pro, Photoshop and Blender.</p>
+                    <span class="work-card-link" aria-hidden="true">View collection &rarr;</span>
+                </div>
+            </a>
+            </div>
+        </section>
+    </main>
 
-        <div class="portfolio-categories">
-            <a href="scientific-literature.html" class="category-card">
-                <img src="images/MapforPaulRobFinal_FinalChanges.png" alt="Scientific Literature Cover" />
-                <h3>Scientific Literature</h3>
-            </a>
-            <a href="spatial-analysis.html" class="category-card">
-                <img src="images/NPReferenceMapDraft 2.png" alt="Spatial Analysis Cover" />
-                <h3>Spatial Analysis</h3>
-            </a>
-            <a href="cartography.html" class="category-card">
-                <img src="images/WashingtonWatersheddraft1.png" alt="Cartography Cover" />
-                <h3>Cartography</h3>
-            </a>
+    <footer class="site-footer" id="contact">
+        <div class="footer-inner">
+            <div class="footer-lead reveal">
+                <p class="kicker">Contact</p>
+                <h2>Let&rsquo;s make a map.</h2>
+            </div>
+            <ul class="contact-list reveal">
+                <li><span>Email</span><a href="mailto:paul.c.reap@gmail.com">paul.c.reap@gmail.com</a></li>
+                <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/paul-reap-37a594166" target="_blank" rel="noopener">linkedin.com/in/paul-reap-37a594166</a></li>
+                <li><span>Resume</span><a href="files/REAPER RESUME.pdf" target="_blank" rel="noopener">View or download (PDF)</a></li>
+            </ul>
         </div>
-    </section>
-  <div class="scale-divider"></div>
-    <!-- Contact Section -->
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <p>Email: <a href="mailto:paul.c.reap@gmail.com">paul.c.reap@gmail.com</a></p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/paul-reap-37a594166" target="_blank">linkedin.com/in/paul-reap-37a594166</a></p>
-    </section>
-
-    <!-- Resume Section below contact -->
-    <section id="resume">
-        <h2>Resume</h2>
-        <p>
-            <a href="files/REAPER RESUME.pdf" target="_blank">Click here to view or download my resume</a>
-        </p>
-    </section>
-
-
+        <p class="footer-note">&copy; Paul Reap</p>
+    </footer>
 </body>
 </html>

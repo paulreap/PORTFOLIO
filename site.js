@@ -89,7 +89,9 @@
             var thumb = btn.querySelector('img');
             stage.classList.remove('is-zoomed');
             stage.scrollTo(0, 0);
-            caption.textContent = thumb.alt;
+            /* the short title where the caption has one, so it fits the bar */
+            var title = btn.parentNode.querySelector('figcaption strong');
+            caption.textContent = title ? title.textContent : thumb.alt;
             bigImg.alt = thumb.alt;
             /* show the already-loaded copy at once, then swap in the sharp one */
             bigImg.src = thumb.currentSrc || thumb.src;

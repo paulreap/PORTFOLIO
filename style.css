@@ -534,10 +534,8 @@ h1, h2, h3 {
     min-width: 0;
     font-family: var(--font-serif);
     font-size: .98rem;
+    line-height: 1.4;
     color: var(--muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 .lightbox-controls { display: flex; gap: 8px; flex-shrink: 0; }
 .lightbox-controls button {
